@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UCU Innovators Hub - Home</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <i class="fas fa-lightbulb"></i>
+            UCU Innovators Hub
+        </h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="login.html" id="loginLink"><i class="fas fa-sign-in-alt"></i> Login</a>
+            <a href="register.html" id="registerLink"><i class="fas fa-user-plus"></i> Register</a>
+            <button id="logoutBtn" style="display:none;">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </nav>
+        <div id="authStatus">
+            <i class="fas fa-user-circle"></i>
+            <span></span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>
+                    <i class="fas fa-rocket"></i>
+                    Welcome to UCU Innovators Hub
+                    <i class="fas fa-lightbulb"></i>
+                </h2>
+                <p>Discover groundbreaking innovations by UCU students and researchers</p>
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="🔍 Search innovations by keyword, technology, or faculty...">
+                    <button id="searchBtn">
+                        <i class="fas fa-search"></i>
+                        Search
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section class="filters">
+            <h2>
+                <i class="fas fa-filter"></i>
+                Browse Innovations
+            </h2>
+            <div class="filter-controls">
+                <select id="filterFaculty" title="Filter innovations by faculty">
+                    <option value="">All Faculties</option>
+                    <option value="BSIT">Bachelor of Science in Information Technology</option>
+                    <option value="DIT">Diploma in Information Technology</option>
+                    <option value="BSCS">Bachelor of Science in Computer Science</option>                    
+                </select>
+                <select id="filterCategory" title="Filter innovations by category">
+                    <option value="">All Categories</option>
+                </select>
+                <button id="applyFilters">
+                    <i class="fas fa-sync-alt"></i>
+                    Apply Filters
+                </button>
+            </div>
+        </section>
+
+        <div id="innovationsList" class="projects-grid">
+            <div class="loading-spinner">
+                <i class="fas fa-spinner"></i>
+                <p>Loading innovations...</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>
+            <i class="fas fa-heart"></i>
+            UCU Innovators Hub - Empowering Student Innovation
+            <i class="fas fa-heart"></i>
+        </p>
+        <p>
+            <i class="fas fa-code-branch"></i>
+            Open Source | 
+            <i class="fas fa-users"></i>
+            Community Driven |
+            <i class="fas fa-graduation-cap"></i>
+            Student Focused
+        </p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

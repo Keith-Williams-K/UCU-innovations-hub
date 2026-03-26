@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Test</title>
+    <script src="config.js"></script>
+</head>
+<body>
+    <h2>API Connection Test</h2>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById('result');
+            
+            try {
+                result.innerHTML = `<p>Testing connection to ${CONFIG.API_BASE}/api/categories...</p>`;
+                
+                const res = await fetch(`${CONFIG.API_BASE}/api/categories`);
+                
+                if (res.ok) {
+                    const data = await res.json();
+                    result.innerHTML = `
+                        <p style="color: green;">✅ Connected successfully!</p>
+                        <p>Response: ${JSON.stringify(data)}</p>
+                        <p>Server URL: ${CONFIG.API_BASE}</p>
+                    `;
+                } else {
+                    result.innerHTML = `
+                        <p style="color: red;">❌ Server responded with status ${res.status}</p>
+                        <p>Server URL: ${CONFIG.API_BASE}</p>
+                    `;
+                }
+            } catch (err) {
+                result.innerHTML = `
+                    <p style="color: red;">❌ Connection failed!</p>
+                    <p>Error: ${err.message}</p>
+                    <p>Server URL: ${CONFIG.API_BASE}</p>
+                    <p>Make sure your server is running on port 3000</p>
+                `;
+            }
+        }
+        
+        testAPI();
+    </script>
+</body>
+</html>

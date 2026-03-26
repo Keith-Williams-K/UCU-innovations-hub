@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innovation Details - UCU Innovators Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>UCU Innovators Hub</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <button id="logoutBtn" style="display:none;">Logout</button>
+        </nav>
+        <div id="authStatus"></div>
+    </header>
+
+    <main>
+        <section id="projectDetail">
+            <!-- Project details loaded via JS -->
+        </section>
+
+        <section id="commentsSection">
+            <h3>Comments</h3>
+            <div id="commentsList"></div>
+            <div id="addComment" style="display:none;">
+                <textarea id="commentContent" placeholder="Add a comment..."></textarea>
+                <button id="submitComment">Post Comment</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="project.js"></script>
+</body>
+</html>

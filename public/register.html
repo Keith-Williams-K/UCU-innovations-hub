@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - UCU Innovators Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="auth-page">
+    <header>
+        <h1><i class="fas fa-lightbulb"></i> UCU Innovators Hub</h1>
+        <nav>
+            <a href="index.html"><i class="fas fa-home"></i> Home</a>
+            <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="auth-container">
+            <div class="auth-header">
+                <i class="fas fa-user-graduate" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h2>Join the Innovation Hub</h2>
+                <p>Create your account and showcase your innovations</p>
+            </div>
+            
+            <div class="auth-body">
+                <!-- Success/Error Messages -->
+                <div id="messageContainer"></div>
+                
+                <form id="registerForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="full_name"><i class="fas fa-user"></i> Full Name *</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="full_name" name="full_name" placeholder="Enter your full name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="identifier">
+                            <i class="fas fa-id-card"></i> Student/Staff ID * 
+                            <span class="tooltip">
+                                <i class="fas fa-question-circle"></i>
+                                <span class="tooltip-text">IDs starting with 'A' = Admin<br>IDs starting with other letters = Student</span>
+                            </span>
+                        </label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-id-card"></i>
+                            <input type="text" id="identifier" name="identifier" placeholder="e.g., S12345 or A67890" required>
+                        </div>
+                    </div>
+
+                    <!-- Live Role Preview -->
+                    <div id="rolePreview" class="role-preview" style="display: none;">
+                        <div class="role-icon">
+                            <i class="fas" id="roleIcon"></i>
+                        </div>
+                        <div>
+                            <div class="role-text" id="roleText"></div>
+                            <small id="roleDescription"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password"><i class="fas fa-lock"></i> Password *</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="password" name="password" placeholder="Create a password (min. 6 characters)" required minlength="6">
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strengthBar"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password"><i class="fas fa-lock"></i> Confirm Password *</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" required>
+                        </div>
+                        <div id="passwordMatch" style="font-size: 0.85rem; margin-top: 0.3rem;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="faculty"><i class="fas fa-university"></i> Faculty (Optional)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-university"></i>
+                            <input type="text" id="faculty" name="faculty" placeholder="e.g., BSIT, DIT, BSCS, etc.">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department"><i class="fas fa-building"></i> Department (Optional)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-building"></i>
+                            <input type="text" id="department" name="department" placeholder="Your department">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="auth-submit" id="registerBtn">
+                        <i class="fas fa-user-plus"></i> Create Account
+                    </button>
+
+                    <div class="auth-links">
+                        <p>Already have an account? <a href="login.html">Login here</a></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+    <script src="config.js"></script>
+<script>
+    // Real-time role preview based on ID
+    document.getElementById('identifier').addEventListener('input', function(e) {
+        const id = e.target.value;
+        const preview = document.getElementById('rolePreview');
+        const roleIcon = document.getElementById('roleIcon');
+        const roleText = document.getElementById('roleText');
+        const roleDesc = document.getElementById('roleDescription');
+        
+        if (id.length > 0) {
+            preview.style.display = 'flex';
+            if (id.toUpperCase().startsWith('A')) {
+                preview.className = 'role-preview admin';
+                roleIcon.className = 'fas fa-crown';
+                roleText.textContent = 'Admin Role';
+                roleDesc.textContent = 'You will have full administrative access';
+            } else {
+                preview.className = 'role-preview student';
+                roleIcon.className = 'fas fa-user-graduate';
+                roleText.textContent = 'Student Role';
+                roleDesc.textContent = 'You can submit and manage your innovations';
+            }
+        } else {
+            preview.style.display = 'none';
+        }
+    });
+
+    // Password strength indicator
+    document.getElementById('password').addEventListener('input', function(e) {
+        const password = e.target.value;
+        const strengthBar = document.getElementById('strengthBar');
+        
+        let strength = 0;
+        if (password.match(/[a-z]+/)) strength++;
+        if (password.match(/[A-Z]+/)) strength++;
+        if (password.match(/[0-9]+/)) strength++;
+        if (password.match(/[$@#&!]+/)) strength++;
+        if (password.length >= 8) strength++;
+        
+        strengthBar.className = 'strength-bar';
+        if (strength <= 2) {
+            strengthBar.classList.add('weak');
+        } else if (strength <= 4) {
+            strengthBar.classList.add('medium');
+        } else {
+            strengthBar.classList.add('strong');
+        }
+        
+        // Check password match
+        checkPasswordMatch();
+    });
+
+    // Password match checker
+    document.getElementById('confirm_password').addEventListener('input', checkPasswordMatch);
+    
+    function checkPasswordMatch() {
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        const matchDiv = document.getElementById('passwordMatch');
+        
+        if (confirm.length === 0) {
+            matchDiv.innerHTML = '';
+        } else if (password === confirm) {
+            matchDiv.innerHTML = '<i class="fas fa-check-circle" style="color: #27ae60;"></i> Passwords match';
+            matchDiv.style.color = '#27ae60';
+        } else {
+            matchDiv.innerHTML = '<i class="fas fa-exclamation-circle" style="color: #e74c3c;"></i> Passwords do not match';
+            matchDiv.style.color = '#e74c3c';
+        }
+    }
+
+    // FORM SUBMISSION - THIS IS THE UPDATED PART
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Validate passwords match
+        const password = document.getElementById('password').value;
+        const confirm = document.getElementById('confirm_password').value;
+        
+        if (password !== confirm) {
+            showMessage('Passwords do not match!', 'error');
+            return;
+        }
+        
+        const btn = document.getElementById('registerBtn');
+        const messageContainer = document.getElementById('messageContainer');
+        
+        // Clear previous messages
+        messageContainer.innerHTML = '';
+        
+        // Show loading state
+        btn.classList.add('loading');
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating account...';
+
+        const formData = new FormData(e.target);
+        const data = Object.fromEntries(formData.entries());
+        
+        // Remove confirm_password from data
+        delete data.confirm_password;
+        
+        try {
+            console.log('Sending registration data:', data);
+            
+            // IMPORTANT: Use full URL with localhost
+            const res = await fetch('http://localhost:3000/api/register', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(data)
+            });
+            
+            const result = await res.json();
+            console.log('Registration response:', result);
+            
+            if (res.ok) {
+                // Success
+                showMessage(`
+                    <i class="fas fa-check-circle"></i> 
+                    Registration successful! You are registered as <strong>${result.role}</strong>.<br>
+                    Redirecting to login page...
+                `, 'success');
+                
+                btn.innerHTML = '<i class="fas fa-check"></i> Success!';
+                
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 2000);
+            } else {
+                // Server returned error
+                btn.classList.remove('loading');
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+                showMessage('Registration failed: ' + (result.error || 'Unknown error'), 'error');
+            }
+        } catch (err) {
+            console.error('Registration error:', err);
+            btn.classList.remove('loading');
+            btn.disabled = false;
+            btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+            
+            // More specific error message
+            let errorMessage = 'Network error: Could not connect to server. ';
+            
+            if (!err.message.includes('Failed to fetch')) {
+                errorMessage += err.message;
+            } else {
+                errorMessage += 'Make sure the server is running on http://localhost:3000';
+            }
+            
+            showMessage(errorMessage, 'error');
+            
+            // Add debug info
+            console.log('Debug Info:');
+            console.log('1. Is server running? Check terminal');
+            console.log('2. Server URL: http://localhost:3000');
+            console.log('3. Trying to connect to: http://localhost:3000/api/register');
+        }
+    });
+
+    function showMessage(message, type) {
+        const container = document.getElementById('messageContainer');
+        container.innerHTML = `
+            <div class="alert alert-${type}">
+                ${message}
+            </div>
+        `;
+        
+        // Auto-hide success messages after 5 seconds
+        if (type === 'success') {
+            setTimeout(() => {
+                container.innerHTML = '';
+            }, 5000);
+        }
+    }
+</script>
+</body>
+</html>
